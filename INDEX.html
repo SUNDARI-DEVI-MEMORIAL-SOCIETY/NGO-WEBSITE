@@ -1,0 +1,343 @@
+﻿<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shrimati Sundari Devi Memorial Society - Varanasi</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f9;
+            color: #2c3e50;
+            line-height: 1.7;
+        }
+        /* Top Bar */
+        .top-bar {
+            background-color: #0f3460;
+            color: #f8f9fa;
+            padding: 8px 30px;
+            font-size: 0.9em;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .top-bar a {
+            color: #f9e79f;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        /* Navigation Menu */
+        nav {
+            background-color: #ffffff;
+            padding: 15px 30px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        nav .logo {
+            font-weight: 800;
+            font-size: 1.25em;
+            color: #1b4f72;
+            cursor: pointer;
+        }
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        nav ul li button {
+            background: none;
+            border: none;
+            padding: 10px 16px;
+            font-size: 1em;
+            font-weight: 600;
+            color: #2c3e50;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+        nav ul li button:hover, nav ul li button.active {
+            background-color: #1b4f72;
+            color: #ffffff;
+        }
+
+        /* Page Sections Logic */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Banner */
+        header {
+            background: linear-gradient(rgba(15, 52, 96, 0.78), rgba(15, 52, 96, 0.85)), 
+                        url('https://wikimedia.org') center/cover no-repeat;
+            background-color: #1b4f72;
+            color: white;
+            padding: 110px 20px;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2.7em;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+        }
+        header p {
+            margin: 18px auto 30px;
+            font-size: 1.25em;
+            max-width: 800px;
+            color: #f8f9fa;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #e67e22;
+            color: white;
+            padding: 13px 30px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.05em;
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+            transition: background 0.3s, transform 0.2s;
+            margin: 5px;
+        }
+        .btn:hover {
+            background-color: #d35400;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #ffffff;
+        }
+        .btn-outline:hover {
+            background-color: #ffffff;
+            color: #1b4f72;
+        }
+
+        /* Layout Containers */
+        .container {
+            max-width: 1140px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .page-banner {
+            background: linear-gradient(135deg, #1b4f72 0%, #2980b9 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+        .page-banner h1 {
+            margin: 0 0 10px;
+            font-size: 2.2em;
+        }
+        .section-title {
+            text-align: center;
+            color: #1b4f72;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .section-subtitle {
+            text-align: center;
+            color: #5d6d7e;
+            margin-bottom: 35px;
+            font-size: 1.1em;
+        }
+        .card {
+            background: white;
+            padding: 35px;
+            margin-bottom: 35px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+        .reg-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            background: linear-gradient(135deg, #ebf5fb 0%, #d6eaf8 100%);
+            padding: 22px;
+            border-radius: 10px;
+            border-left: 5px solid #2980b9;
+            margin-top: 25px;
+        }
+
+        /* Stats Strip */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 35px 0;
+        }
+        .stat-box {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-top: 4px solid #e67e22;
+        }
+        .stat-box h2 {
+            margin: 0;
+            font-size: 2.2em;
+            color: #1b4f72;
+        }
+        .stat-box p {
+            margin: 5px 0 0;
+            color: #555;
+            font-weight: 600;
+        }
+
+        /* Work Cards */
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        .work-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border-bottom: 4px solid #27ae60;
+        }
+        .work-card:nth-child(2) { border-bottom-color: #e67e22; }
+        .work-card:nth-child(3) { border-bottom-color: #e74c3c; }
+        .work-card:nth-child(4) { border-bottom-color: #2980b9; }
+        .work-card:hover {
+            transform: translateY(-6px);
+        }
+        .work-card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+        .work-content {
+            padding: 22px;
+        }
+        .work-tag {
+            display: inline-block;
+            background: #e8f8f5;
+            color: #117864;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .work-card:nth-child(2) .work-tag { background: #fef5e7; color: #b9770e; }
+        .work-card:nth-child(3) .work-tag { background: #fdedec; color: #b03a2e; }
+        .work-card:nth-child(4) .work-tag { background: #ebf5fb; color: #1f618d; }
+        .work-content h3 {
+            margin: 5px 0 10px;
+            color: #1b4f72;
+            font-size: 1.3em;
+        }
+
+        /* Detailed Work Rows (Page 3) */
+        .detail-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: center;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+            margin-bottom: 30px;
+        }
+        .detail-row img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        .detail-row h2 {
+            color: #1b4f72;
+            margin-top: 0;
+        }
+        .detail-row ul {
+            padding-left: 20px;
+            color: #444;
+        }
+        .detail-row ul li {
+            margin-bottom: 8px;
+        }
+
+        /* Gallery Grid (Page 4) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-caption {
+            padding: 15px;
+            font-weight: 600;
+            color: #1b4f72;
+            text-align: center;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 14px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e5e8e8;
+        }
+        th {
+            background-color: #1b4f72;
+            color: white;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9f9;
+        }
+
+        /* Contact Grid (Page 5) */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
